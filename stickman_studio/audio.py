@@ -44,7 +44,7 @@ def interp(keys, t):
 T = tt(N)
 rain_env = interp(E['rain'], T)
 r = noise(N); r1 = fft_filter(r, lo=1800, hi=9500); r2 = fft_filter(noise(N), lo=150, hi=700)
-rain = (r1 * 0.11 + r2 * 0.05) * (0.25 + 0.9 * rain_env)
+rain = (r1 * 0.075 + r2 * 0.035) * (0.25 + 0.9 * rain_env)
 dry[0] += rain; dry[1] += np.roll(rain, 313)
 wind = fft_filter(noise(N), lo=60, hi=420) * (0.07 + 0.05 * np.sin(T * 0.37) ** 2) * (0.6 + 0.4 * np.sin(T * 0.11 + 1))
 dry[0] += wind; dry[1] += np.roll(wind, 701)
@@ -125,7 +125,7 @@ def nf(m): return 440 * 2 ** ((m - 69) / 12)
 
 # ---------------------------------------------------------------- SCORE
 # Intro 0-10.4: low drone (Am), sparse heartbeat, glints
-add(pad(nf(33), 11.5, 2.5, 500), 0.0, 0.9, 0, dry, 0.2); add(pad(nf(40), 11, 3, 600), 1.0, 0.6, 0, dry, 0.3); add(pad(nf(45), 10, 3, 800), 3.0, 0.45, 0, dry, 0.35)
+add(pad(nf(33), 11.5, 2.5, 500), 0.0, 0.6, 0, dry, 0.2); add(pad(nf(40), 11, 3, 600), 1.0, 0.35, 0, dry, 0.3); add(pad(nf(45), 10, 3, 800), 3.0, 0.3, 0, dry, 0.35)
 for k, tb in enumerate(np.arange(5.4, 10.3, 0.9)):
     g = 0.35 + 0.05 * k; add(boom(g, 85, 40, 0.28), tb, 1, 0, dry, 0.1); add(boom(g * 0.7, 80, 40, 0.25), tb + 0.22, 1, 0, dry, 0.1)
 for tb, m in ((3.4, 81), (7.8, 76), (9.3, 72)): add(pluck(nf(m), 2.5, 0.9), tb, 0.25, 0.2, dry, 0.8)
