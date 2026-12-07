@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../engine/core.js"></script><script src="../engine/camera.js"></script><script src="../engine/chardraw.js"></script><script src="../engine/moves.js"></script>
+<script>
+const ctx=document.getElementById('c').getContext('2d'), M=SM.M, T=SM.T;
+const tests=[
+ ['jab',   (a,d)=>{M.jab(a,1);M.hitFace(d,1)},   1.0,'hdL','headC'],
+ ['cross', (a,d)=>{M.cross(a,1);M.hitFace(d,1)}, 1.0,'hdR','headC'],
+ ['hook',  (a,d)=>{M.hook(a,1);M.hitFace(d,1)},  1.0,'hdL','headC'],
+ ['uppercut',(a,d)=>{M.upper(a,1);M.hitUpper(d,1)},1.0,'hdR','headC'],
+ ['roundhouse',(a,d)=>{M.roundhouse(a,1);M.hitSide(d,1)},1.0,'anR','chest'],
+ ['knee',  (a,d)=>{M.knee(a,1);M.hitGut(d,1,1.2)}, 1.0,'knR','mid'],
+ ['sweep', (a,d)=>{M.sweep(a,1);M.guard(d,1)},     1.0,'anR','anL'],
+ ['block',(a,d)=>{M.cross(a,1);M.block(d,1)},      1.0,'hdR','hdL'],
+];
+const cw=480,ch=540; ctx.fillStyle='#0a0e22';ctx.fillRect(0,0,1920,1080);
+tests.forEach(([name,fn,ti,aj,dj],i)=>{
+  const story={duration:3,impacts:[],shots:[],tracks:{red:{keys:[],path:[]},blue:{keys:[],path:[]}}};
+  story.tracks.red.path.push({t:0,x:-0.62,z:0});story.tracks.blue.path.push({t:0,x:0.62,z:0});
+  SM.story=story; SM.attachments=[]; M.guard('red',0);M.guard('blue',0); fn('red','blue'); M.guard('red',3);M.guard('blue',3);
+  const sol=SM.solveD(ti,0,'red',aj,'blue',dj,0.22); story.tracks.red.path=[{t:0,x:-sol.D/2,z:0}]; story.tracks.blue.path=[{t:0,x:sol.D/2,z:0}];
+  SM.setStory(story);
+  const j=[]; for(const t of [ti-0.12,ti]){ j.push([t]); }
+  ctx.save();ctx.beginPath();ctx.rect((i%4)*cw,Math.floor(i/4)*ch,cw,ch);ctx.clip();
+  ctx.translate((i%4)*cw+cw/2-960,Math.floor(i/4)*ch+ch/2-540);
+  const th=0,ph=6*Math.PI/180,d=5.4,tgt=[0,1.0,0];const f=[0,-Math.sin(ph),-Math.cos(ph)];const r=[1,0,0],u=SM.V.cross(r,f);
+  SM.cam={cp:SM.V.madd(tgt,f,-d),f,r,u,fov:900,roll:0,tgt};
+  const g=[[-3,0,0],[3,0,0]].map(SM.proj);ctx.strokeStyle='#4455aa';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(g[0][0],g[0][1]);ctx.lineTo(g[1][0],g[1][1]);ctx.stroke();
+  const jr=SM.evalChar('red',ti,{noScarf:true}),jb=SM.evalChar('blue',ti,{noScarf:true});
+  // ghost of anticipation
+  SM.drawChar(ctx,SM.evalChar('red',ti-0.12,{noScarf:true}),{alpha:0.28,ghost:true,t:ti});
+  SM.drawChar(ctx,jr,{t:ti});SM.drawChar(ctx,jb,{t:ti});
+  ctx.restore();
+  const dd=SM.V.len(SM.V.sub(jr[aj],jb[dj])); console.log(name,'contact gap',dd.toFixed(2),'m');
+  ctx.fillStyle='#fff';ctx.font='26px sans-serif';ctx.fillText(name+'  gap '+dd.toFixed(2),(i%4)*cw+14,Math.floor(i/4)*ch+34);
+});
+</script></body></html>

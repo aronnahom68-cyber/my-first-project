@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>HOLLOWLIGHT - Stick League Ep.1</title>
+<style>html,body{margin:0;background:#000;height:100%;overflow:hidden}canvas{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;display:block;margin:auto;position:absolute;inset:0}
+#ui{position:fixed;left:12px;bottom:10px;color:#9aa;font:13px sans-serif;z-index:3}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas><div id="ui"></div>
+<script src="engine/core.js"></script><script src="engine/camera.js"></script><script src="engine/chardraw.js"></script><script src="engine/moves.js"></script>
+<script src="engine/env.js"></script><script src="engine/analyze.js"></script><script src="engine/fx.js"></script><script src="story/ep1.js"></script>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+SM.buildStory(); SM.analyze(); SM.prepFX(); SM.resetSim();
+window.DURATION = SM.story.duration; window.LOG = SM.story.log;
+window.draw = function (t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, 1920, 1080);
+  SM.camSetup(t);
+  SM.drawEnv(ctx, t);
+  const jr = SM.evalChar('red', t), jb = SM.evalChar('blue', t);
+  // floor reflections
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; SM.drawChar(ctx, jr, { refl: true, alpha: 0.16, t, ghost: true }); SM.drawChar(ctx, jb, { refl: true, alpha: 0.16, t, ghost: true }); ctx.restore();
+  // motion ghosts (afterimages) when moving fast
+  for (const [w, J] of [['red', jr], ['blue', jb]]) {
+    let m = 0; const J1 = SM.evalChar(w, t - 0.05, { noScarf: true }); for (const k of ['hdL', 'hdR', 'anL', 'anR']) m = Math.max(m, SM.V.len(SM.V.sub(J[k], J1[k])) / 0.05);
+    if (m > 7) for (let i = 1; i <= 3; i++) SM.drawChar(ctx, SM.evalChar(w, t - i * 0.035, { noScarf: true }), { alpha: 0.2 / i * Math.min(1, (m - 7) / 6), ghost: true, t });
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  const first = SM.V.len(SM.V.sub(jr.pel, SM.cam.cp)) > SM.V.len(SM.V.sub(jb.pel, SM.cam.cp)) ? [jr, jb] : [jb, jr];
+  SM.drawChar(ctx, first[0], { t }); SM.drawChar(ctx, first[1], { t });
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(960, 540); ctx.rotate(SM.cam.roll); ctx.translate(-960, -540);
+  SM.drawRain(ctx, t); SM.drawFX(ctx, t);
+  SM.drawOverlays(ctx, t, cv);
+};
+let tt = 0, last = 0, playing = true;
+function loop(ts) { if (playing) tt = (tt + (ts - last) / 1000) % DURATION; last = ts; draw(tt); document.getElementById('ui').textContent = tt.toFixed(2) + 's  (space = pause, arrows = scrub)'; requestAnimationFrame(loop); }
+addEventListener('keydown', e => { if (e.code === 'Space') playing = !playing; if (e.code === 'ArrowRight') tt = Math.min(DURATION, tt + 0.1); if (e.code === 'ArrowLeft') tt = Math.max(0, tt - 0.1); });
+if (!location.search.includes('nolive')) requestAnimationFrame(ts => { last = ts; loop(ts); });
+</script></body></html>

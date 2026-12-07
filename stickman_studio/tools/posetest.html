@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../engine/core.js"></script><script src="../engine/camera.js"></script><script src="../engine/chardraw.js"></script>
+<script>
+const ctx=document.getElementById('c').getContext('2d');
+const P=SM.P;
+const story={duration:2,impacts:[],shots:[],tracks:{red:{keys:[],path:[]},blue:{keys:[],path:[]}}};
+SM.story=story;
+// Red: jab pose; Blue: guard, 1.3 m apart
+story.tracks.red.path.push({t:0,x:-0.62,z:0}); story.tracks.blue.path.push({t:0,x:0.62,z:0});
+const T=SM.T;
+T.key('red',0,{hL:[0.78,0.30,-0.12],twist:10,fwd:0.18,lean:14,crouch:0.12,plant:1,fL:[0.52,0,-0.16],hR:[0.2,0.18,0.14]});
+T.key('blue',0,{lean:-4,hp:-14,twist:-8});
+SM.setStory(story);
+const views=[0,35,90,180,-60,270];   // camera yaw (deg) around the fighters
+ctx.fillStyle='#0a0e22';ctx.fillRect(0,0,1920,1080);
+const cw=640,ch=540;
+views.forEach((yaw,i)=>{
+  ctx.save();ctx.beginPath();ctx.rect((i%3)*cw,Math.floor(i/3)*ch,cw,ch);ctx.clip();
+  ctx.translate((i%3)*cw+cw/2-960,Math.floor(i/3)*ch+ch/2-540);
+  const th=yaw*Math.PI/180,ph=8*Math.PI/180,d=7.2,tgt=[0,1.0,0];
+  const f=[-Math.sin(th)*Math.cos(ph),-Math.sin(ph),-Math.cos(th)*Math.cos(ph)];
+  let r=[-f[2],0,f[0]];const l=Math.hypot(r[0],r[2]);r=[r[0]/l,0,r[2]/l];const u=SM.V.cross(r,f);
+  SM.cam={cp:SM.V.madd(tgt,f,-d),f,r,u,fov:950,roll:0,tgt};
+  // floor line
+  const g=[[-3,0,0],[3,0,0]].map(SM.proj);ctx.strokeStyle='#4455aa';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(g[0][0],g[0][1]);ctx.lineTo(g[1][0],g[1][1]);ctx.stroke();
+  ctx.setLineDash([6,6]);const g2=[[0,0,-3],[0,0,3]].map(SM.proj);ctx.beginPath();ctx.moveTo(g2[0][0],g2[0][1]);ctx.lineTo(g2[1][0],g2[1][1]);ctx.stroke();ctx.setLineDash([]);
+  const jr=SM.evalChar('red',0.0,{noScarf:true}),jb=SM.evalChar('blue',0.0,{noScarf:true});
+  SM.drawChar(ctx,jr,{t:0});SM.drawChar(ctx,jb,{t:0});
+  ctx.restore();
+  ctx.fillStyle='#fff';ctx.font='28px sans-serif';ctx.fillText('camera yaw '+yaw,(i%3)*cw+16,Math.floor(i/3)*ch+36);
+});
+</script></body></html>
