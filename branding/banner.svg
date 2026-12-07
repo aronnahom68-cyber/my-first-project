@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f22"/><stop offset="1" stop-color="#1a1440"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neonR" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="2560" height="1440" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="2">
+    <path d="M0 200H2560M0 400H2560M0 600H2560M0 800H2560M0 1000H2560M0 1200H2560M200 0V1440M400 0V1440M600 0V1440M800 0V1440M1000 0V1440M1200 0V1440M1400 0V1440M1600 0V1440M1800 0V1440M2000 0V1440M2200 0V1440M2400 0V1440"/>
+  </g>
+  <ellipse cx="1280" cy="720" rx="1100" ry="520" fill="url(#glow)"/>
+  <!-- speed lines -->
+  <g stroke="#ff3b4e" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round">
+    <path d="M40 560H180M20 640H150M60 720H190"/>
+  </g>
+  <g stroke="#3bb4ff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round">
+    <path d="M2520 560H2380M2540 640H2410M2500 720H2370"/>
+  </g>
+  <!-- red fighter (punch) -->
+  <g transform="translate(-330,0)"><g fill="none" stroke="#ff3b4e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonR)">
+    <circle cx="640" cy="620" r="36"/>
+    <path d="M640 656L630 770"/>
+    <path d="M630 770L585 890M630 770L695 885"/>
+    <path d="M638 695L735 672L805 640"/>
+    <path d="M638 695L585 745L560 700"/>
+    <path d="M604 596Q640 578 676 596" stroke-width="10"/>
+  </g>
+  </g>
+  <!-- blue fighter (kick) -->
+  <g transform="translate(310,0)">
+  <g fill="none" stroke="#3bb4ff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonR)">
+    <circle cx="1920" cy="620" r="36"/>
+    <path d="M1920 656L1930 770"/>
+    <path d="M1930 770L1955 890"/>
+    <path d="M1930 770L1850 785L1775 745"/>
+    <path d="M1924 695L1985 725L1965 672"/>
+    <path d="M1924 695L1995 705"/>
+    <path d="M1884 596Q1920 578 1956 596" stroke-width="10"/>
+  </g>
+  </g>
+  <!-- impact sparks -->
+  <g stroke="#ffd23b" stroke-width="10" stroke-linecap="round">
+    <path transform="translate(-330,0)" d="M880 600L920 570M890 640L945 640M880 680L920 710"/>
+    <path transform="translate(310,0)" d="M1700 700L1660 670M1690 740L1635 740M1700 780L1660 810"/>
+  </g>
+  <!-- title (inside YouTube safe area 1546x423) -->
+  <text x="1280" y="745" text-anchor="middle" font-family="Impact, 'Arial Black', Arial, sans-serif" font-weight="900" font-size="130" letter-spacing="6" fill="#ffffff" stroke="#0a0f22" stroke-width="8" paint-order="stroke">STICK <tspan fill="#ffd23b">LEAGUE</tspan></text>
+  <text x="1280" y="812" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="34" letter-spacing="6" fill="#c9d3ff">EVERY FIGHTER. EVERY FIGHT. ONE CHAMPION.</text>
+  <text x="1280" y="875" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="30" letter-spacing="5" fill="#ff3b4e">NEW FIGHTS EVERY WEEK</text>
+</svg>
