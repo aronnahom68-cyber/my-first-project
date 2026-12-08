@@ -3,7 +3,10 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, FPS = 1280, 720, 30
+import os
+W = int(os.environ.get('CW', 1280))
+H = W * 9 // 16
+FPS = 30
 BPM = 100
 BEAT = 60.0 / BPM            # 0.6 s
 BAR = BEAT * 4               # 2.4 s
@@ -69,7 +72,7 @@ def ei3(x):
 
 def eio(x):
     x = clamp(x)
-    return 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+    return np.where(x < 0.5, 4 * x ** 3, 1 - (-2 * x + 2) ** 3 / 2) if isinstance(x, np.ndarray) else (4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2)
 
 
 def back(x, s=1.9):
