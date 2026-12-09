@@ -1,0 +1,278 @@
+[
+ {
+  "key": "i1",
+  "chap": "INTRODUCTION",
+  "cls": "Wake",
+  "text": "Imagine waking up tomorrow and discovering that your country can no longer afford to pay its bills. The government is running out of options. The money it owes is becoming harder to repay. Investors are losing confidence. And the currency people have trusted for years is beginning to lose its value."
+ },
+ {
+  "key": "i2",
+  "chap": "INTRODUCTION",
+  "cls": "FarAway",
+  "text": "At first, it might seem like a problem happening somewhere far away. A problem for politicians. A problem for bankers. A problem for economists."
+ },
+ {
+  "key": "i3",
+  "chap": "INTRODUCTION",
+  "cls": "Street",
+  "text": "But then food becomes more expensive. Businesses begin struggling. Jobs disappear. And suddenly, something happening inside government offices starts affecting almost every household in the country."
+ },
+ {
+  "key": "i4",
+  "chap": "INTRODUCTION",
+  "cls": "Globe",
+  "text": "But how does an entire country reach this point? How can a nation with millions of people, businesses, resources and an economy worth billions, or even trillions, of dollars find itself unable to pay what it owes? And perhaps the most frightening question: when a country goes broke, who actually pays the price?"
+ },
+ {
+  "key": "c1a",
+  "chap": "Where Does a Country Get Its Money?",
+  "cls": "Household",
+  "text": "To understand that, we first need to understand how countries get their money in the first place. Most people understand how personal finances work. You earn money. You spend money. And hopefully, you save some. Governments operate differently, but the basic idea is surprisingly familiar."
+ },
+ {
+  "key": "c1b",
+  "chap": "Where Does a Country Get Its Money?",
+  "cls": "Taxes",
+  "text": "One of their biggest sources of income is taxes. Every time people earn money, purchase certain goods, own property or run businesses, governments collect revenue through different forms of taxation. That money helps pay for roads, hospitals, schools, public workers, infrastructure and other government responsibilities."
+ },
+ {
+  "key": "c1c",
+  "chap": "Where Does a Country Get Its Money?",
+  "cls": "Deficit",
+  "text": "But there is a problem. Governments sometimes need to spend more money than they collect. And sometimes, they deliberately choose to do so. Imagine a country experiencing a recession. Businesses are struggling. People are losing jobs. Tax revenue is falling. At the same time, the government still needs to support essential services and keep the economy functioning."
+ },
+ {
+  "key": "c1d",
+  "chap": "Where Does a Country Get Its Money?",
+  "cls": "Bond",
+  "text": "So where does the extra money come from? One answer is borrowing. Governments borrow money by issuing bonds and arranging loans. In simple terms, they promise investors that they will repay the money later, usually with interest."
+ },
+ {
+  "key": "c1e",
+  "chap": "Where Does a Country Get Its Money?",
+  "cls": "Bridge",
+  "text": "And this is not automatically a bad thing. Borrowing can help governments build infrastructure, support an economy during difficult times and spread the cost of major investments across many years. The problem begins when borrowing becomes difficult to manage. Because every loan creates an obligation. And those obligations don't disappear simply because the government has other things it wants to spend money on."
+ },
+ {
+  "key": "c2a",
+  "chap": "When Debt Becomes a Problem",
+  "cls": "Shop",
+  "text": "Imagine borrowing money to build a business. At first, everything looks promising. You borrow, invest and expect the business to generate enough income to repay what you owe. But then sales fall. Your expenses increase. And the interest on your loans keeps arriving. Eventually, you reach a point where paying your debts becomes increasingly difficult."
+ },
+ {
+  "key": "c2b",
+  "chap": "When Debt Becomes a Problem",
+  "cls": "Gauges",
+  "text": "Countries can face a similar situation. Their economies may slow down. Tax revenue may fall. Interest rates may rise. And loans that once seemed manageable can become extremely expensive."
+ },
+ {
+  "key": "c2c",
+  "chap": "When Debt Becomes a Problem",
+  "cls": "Scale",
+  "text": "There is another complication. Some governments borrow in foreign currencies, such as US dollars. That creates an additional risk. Imagine a government that borrowed billions of dollars when its own currency was relatively strong. Then its currency loses value. Now, it takes more of its own currency to purchase the dollars needed to repay those loans. The debt hasn't necessarily increased in dollar terms. But the burden of repaying it has become heavier."
+ },
+ {
+  "key": "c2d",
+  "chap": "When Debt Becomes a Problem",
+  "cls": "Lenders",
+  "text": "And this is where a financial problem can turn into a much bigger crisis. Because investors start asking an uncomfortable question. Will this government actually be able to repay us?"
+ },
+ {
+  "key": "c2e",
+  "chap": "When Debt Becomes a Problem",
+  "cls": "Wall",
+  "text": "If enough lenders become worried, they may demand higher interest rates, refuse to lend more money or decide to withdraw their investments. And a government that depends on borrowing to refinance existing obligations can suddenly find itself with very few options. This is how a debt problem can become a crisis of confidence."
+ },
+ {
+  "key": "c3a",
+  "chap": "When the World Stops Trusting You",
+  "cls": "Trust",
+  "text": "Money depends on trust. When investors lend to a government, they are making a judgement about whether that government can repay them. If confidence disappears, borrowing can become dramatically more difficult. Imagine a country that needs to borrow money to repay an older loan. But investors no longer want to lend. The government now faces a dangerous situation. It still has bills to pay. It still has public services to operate. And its debt payments are still coming due."
+ },
+ {
+  "key": "c3b",
+  "chap": "When the World Stops Trusting You",
+  "cls": "Options",
+  "text": "It may attempt to raise taxes. Reduce spending. Sell assets. Negotiate with creditors. Or seek financial assistance. But sometimes, none of these options is enough to prevent a default."
+ },
+ {
+  "key": "c3c",
+  "chap": "When the World Stops Trusting You",
+  "cls": "Define",
+  "text": "A sovereign default happens when a government fails to meet certain debt obligations according to the agreed terms. It can involve missed interest payments, missed principal repayments or another failure to meet the contract."
+ },
+ {
+  "key": "c3d",
+  "chap": "When the World Stops Trusting You",
+  "cls": "Court",
+  "text": "And unlike an ordinary company, a country cannot simply enter a normal bankruptcy court and have a judge liquidate it. There is no international bankruptcy court that can automatically settle every government's debts. Instead, the government generally has to negotiate with its creditors."
+ },
+ {
+  "key": "c3e",
+  "chap": "When the World Stops Trusting You",
+  "cls": "Restructure",
+  "text": "Those negotiations can involve extending repayment deadlines, reducing interest rates or agreeing to accept less than the original amount owed. This process is called debt restructuring. But even when a government reaches an agreement, the consequences can be enormous. And history gives us some very real examples."
+ },
+ {
+  "key": "c4a",
+  "chap": "When the Crisis Becomes Real",
+  "cls": "Argentina",
+  "text": "Let's look at Argentina. At the end of 2001, Argentina entered one of the most serious financial crises in its history. The country had been struggling with recession, debt problems and a monetary system that had become increasingly difficult to sustain."
+ },
+ {
+  "key": "c4b",
+  "chap": "When the Crisis Becomes Real",
+  "cls": "Corralito",
+  "text": "Confidence in the economy collapsed. The government defaulted on a large amount of its sovereign debt. Banks faced enormous pressure. People worried about their savings. And restrictions on bank withdrawals became part of the crisis."
+ },
+ {
+  "key": "c4c",
+  "chap": "When the Crisis Becomes Real",
+  "cls": "ArgPeople",
+  "text": "For ordinary citizens, this wasn't simply an argument about government bonds or international lending. It was about whether they could access their own money. Whether they could keep their businesses operating. And whether their savings would retain their value. The crisis showed how quickly problems involving government debt and financial confidence can spread into everyday life."
+ },
+ {
+  "key": "c4d",
+  "chap": "When the Crisis Becomes Real",
+  "cls": "Flight",
+  "text": "But Argentina wasn't the only example. More than twenty years later, another country faced a very different, but equally serious, financial crisis. Sri Lanka."
+ },
+ {
+  "key": "c4e",
+  "chap": "When the Crisis Becomes Real",
+  "cls": "Lanka",
+  "text": "In 2022, Sri Lanka experienced a severe economic crisis. The country faced a shortage of foreign currency, making it increasingly difficult to pay for essential imports. Fuel became difficult to obtain. Food and medicine were affected. People waited in long queues. And widespread public anger followed."
+ },
+ {
+  "key": "c4f",
+  "chap": "When the Crisis Becomes Real",
+  "cls": "Suspend",
+  "text": "In April 2022, Sri Lanka announced that it was suspending payments on selected external debt obligations while seeking a restructuring."
+ },
+ {
+  "key": "c4g",
+  "chap": "When the Crisis Becomes Real",
+  "cls": "Compare",
+  "text": "The details of Argentina and Sri Lanka were different. Their economies were different. Their causes were different. But both cases revealed something important. When a country's financial system comes under extreme pressure, the consequences don't stay inside government buildings. They reach the people who have the least control over the decisions that created the crisis."
+ },
+ {
+  "key": "c5a",
+  "chap": "What Happens to Ordinary People?",
+  "cls": "Terms",
+  "text": "This is perhaps the most important part of the entire story. Because a country can default on its debt without every shop closing overnight. A financial crisis does not automatically mean that money disappears from everyone's bank accounts. The consequences depend on the country's economy, institutions, currency, banking system and the way the crisis is managed."
+ },
+ {
+  "key": "c5b",
+  "chap": "What Happens to Ordinary People?",
+  "cls": "Prices",
+  "text": "But several problems can emerge. First, inflation. If a country's currency loses value, imported goods can become more expensive. Fuel, food, medicine, machinery and other essential products may cost more. And when businesses face higher costs, those increases can eventually reach consumers."
+ },
+ {
+  "key": "c5c",
+  "chap": "What Happens to Ordinary People?",
+  "cls": "Basket",
+  "text": "Imagine earning the same salary you earned last year. But the price of groceries, transportation and electricity keeps rising. Your income hasn't changed. But what that income can buy has."
+ },
+ {
+  "key": "c5d",
+  "chap": "What Happens to Ordinary People?",
+  "cls": "Factory",
+  "text": "Second, unemployment. When businesses struggle to obtain financing, pay suppliers or maintain operations, they may reduce production or lay off workers. Some businesses close entirely."
+ },
+ {
+  "key": "c5e",
+  "chap": "What Happens to Ordinary People?",
+  "cls": "Budget",
+  "text": "Third, public services can come under pressure. If government revenue falls and borrowing becomes difficult, officials may face difficult choices about public spending. Infrastructure projects may be delayed. Government employees may face payment problems. And essential services may experience budget constraints."
+ },
+ {
+  "key": "c5f",
+  "chap": "What Happens to Ordinary People?",
+  "cls": "Savings",
+  "text": "Fourth, savings can lose purchasing power. Even if the number in your bank account stays exactly the same, inflation can reduce what that money is actually worth in everyday life."
+ },
+ {
+  "key": "c5g",
+  "chap": "What Happens to Ordinary People?",
+  "cls": "Cycle",
+  "text": "And finally, confidence can become difficult to restore. People may prefer holding foreign currency. Businesses may delay investment. Investors may demand higher returns before lending again. The crisis can become a cycle. Weak confidence makes recovery harder. And slow recovery can weaken confidence even further."
+ },
+ {
+  "key": "c6a",
+  "chap": "Who Comes to Help?",
+  "cls": "IMF",
+  "text": "When a country reaches a financial breaking point, it doesn't necessarily have to face the crisis alone. One institution that often becomes involved is the International Monetary Fund, better known as the IMF. The IMF works with countries facing financial difficulties and can provide financing under specific programs."
+ },
+ {
+  "key": "c6b",
+  "chap": "Who Comes to Help?",
+  "cls": "Agreement",
+  "text": "But this is not simply someone arriving with an unlimited supply of money. The country must work through an agreement. That agreement may involve economic reforms, changes to government spending, revenue measures and other policy commitments. The precise conditions depend on the country and the program."
+ },
+ {
+  "key": "c6c",
+  "chap": "Who Comes to Help?",
+  "cls": "Table",
+  "text": "Another important part of the process is debt restructuring. Governments may need to negotiate with the people and institutions they owe money to. Creditors may agree to extend repayment periods. They may accept lower interest payments. In some cases, they may agree to reduce the amount they are owed."
+ },
+ {
+  "key": "c6d",
+  "chap": "Who Comes to Help?",
+  "cls": "Waiting",
+  "text": "But these negotiations can take a long time. Different creditors may have different interests. Some may agree quickly. Others may resist. And while negotiations continue, the country still has an economy to operate. The IMF cannot simply force every creditor to forgive a country's debts. The government and its creditors have to work through the process. And even when a financial support package is agreed, the country still has to rebuild its economy. Which brings us to the final question. Can a country actually recover?"
+ },
+ {
+  "key": "c7a",
+  "chap": "Can a Country Come Back?",
+  "cls": "Arch",
+  "text": "The answer is yes. A financial crisis does not have to be permanent. But recovery is rarely simple. It can involve restoring confidence in the currency. Rebuilding foreign exchange reserves. Getting government finances under control. Restructuring unsustainable debt. Strengthening banks. Encouraging businesses to invest again. And rebuilding the trust of international lenders."
+ },
+ {
+  "key": "c7b",
+  "chap": "Can a Country Come Back?",
+  "cls": "Greece",
+  "text": "Greece provides another important example. During the European debt crisis, Greece faced severe financial pressure and received international financial assistance. Its debt was restructured. Its economy experienced years of painful adjustment. And its recovery took time. It was not a quick return to normal. And the costs were not shared equally across society."
+ },
+ {
+  "key": "c7c",
+  "chap": "Can a Country Come Back?",
+  "cls": "Endure",
+  "text": "But the country continued to function, and its financial situation gradually changed. This is an important distinction. A country does not disappear when its government defaults. Its people don't disappear. Its businesses don't automatically disappear. Its resources, industries and ability to produce goods and services remain important. The real challenge is rebuilding the financial system and economic conditions that allow the country to meet its obligations and provide a stable environment for its people. And that can take years. Sometimes, even longer."
+ },
+ {
+  "key": "c8a",
+  "chap": "The Price of a Broken Promise",
+  "cls": "Zeros",
+  "text": "When we hear that a country has billions or even trillions of dollars in debt, the numbers can feel almost meaningless. They are so large that it becomes difficult to imagine what they actually represent. But behind those numbers are governments, businesses, workers, families and entire generations."
+ },
+ {
+  "key": "c8b",
+  "chap": "The Price of a Broken Promise",
+  "cls": "Promise",
+  "text": "Debt can help countries build. It can help them survive difficult periods. And it can finance investments that improve people's lives. But borrowing creates promises. And when those promises become impossible to keep, the consequences can spread far beyond the people who signed the original agreements."
+ },
+ {
+  "key": "c8c",
+  "chap": "The Price of a Broken Promise",
+  "cls": "Road",
+  "text": "A government may negotiate with creditors. An international institution may provide assistance. A currency may eventually stabilize. And an economy may recover. But for the people who lived through the crisis, recovery is not always as simple as a chart moving upward."
+ },
+ {
+  "key": "c8d",
+  "chap": "The Price of a Broken Promise",
+  "cls": "Lives",
+  "text": "It can mean rebuilding savings. Finding another job. Starting a business again. Or trying to restore a future that once seemed secure."
+ },
+ {
+  "key": "c8e",
+  "chap": "The Price of a Broken Promise",
+  "cls": "Final",
+  "text": "Because when a country goes broke, the most important question isn't simply how much money it owes. It's what happens to the millions of people who have to live through it."
+ },
+ {
+  "key": "end",
+  "chap": "The Price of a Broken Promise",
+  "cls": "EndCard",
+  "text": "MoneyMind. Understanding the systems that shape our world."
+ }
+]
