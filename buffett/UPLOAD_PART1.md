@@ -1,6 +1,6 @@
 # Upload notes: Warren Buffett, The Man Behind the Billions (Chapters 1–5)
 
-File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_Ch1-5_1080p_v3.mp4` (1920×1080, 30 fps, about 9:35)
+File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_FINAL_1080p.mp4` (1920×1080, 30 fps, 9:29; no Part 2)
 Captions: `buffett/Buffett_Ch1-5_captions.srt` (upload under Subtitles → English, so viewers watching muted can follow; it matches the narration word for word)
 
 ## Title (pick one)
@@ -20,7 +20,6 @@ Chapters
 5:39 Charlie Munger and the Power of Good Thinking
 7:22 The Man Behind the Billions
 
-Part 2 (What His Death Means, and What He Leaves Behind) is coming.
 
 Sources: Berkshire Hathaway shareholder letters and announcements (1965–2026); Associated Press; CNBC; CNN; NPR; CBS News; PBS NewsHour; Fortune; Fox Business; "The Snowball" by Alice Schroeder (2008).
 
