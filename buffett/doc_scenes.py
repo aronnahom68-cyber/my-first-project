@@ -240,10 +240,6 @@ class BoyMap(Base):
                 u = eo(seg(t, t0, t0 + 0.8))
                 if u <= 0:
                     continue
-                act = u * (1 - sm(seg(t, nxt, nxt + 0.6))) if i < 4 else 0.0
-                if act > 0:
-                    add_glow(img, x - 20, y + 30, 520, (255, 236, 200), 0.16 * act, 1.4)
-                u = u * spot
                 d = ImageDraw.Draw(img)
                 yy = 540 + 30 * (1 - u)
                 col = mix(PAPER, INK, u * ia)
