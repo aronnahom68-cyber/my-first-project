@@ -102,4 +102,9 @@ A standalone documentary. It shares only the MoneyMind look (charcoal, cream, vi
 Deliberately avoided: exact inflation peaks for Sri Lanka, exact GDP-loss figures for Greece, any quotes, and any claim that every crisis ends the same way.
 
 ## Photographs (Wikimedia Commons, credited on screen and in the description)
-Archive photos are CC BY / CC BY-SA or public domain. Each print is captioned with place and date, and the full credit list goes in the description (`photos/CREDITS.json`).
+Planned: archive photos for Argentina, Sri Lanka, Greece and the IMF. In production, Wikimedia's download rate limits let only one through:
+
+- **Used:** "Saqueos 2001 en microcentro y Plaza de Mayo el 20 de diciembre de 2001", by EquipoDiciembre2001, CC BY-SA 4.0 (scene 21). It is graded warm and monochrome and captioned with place and date.
+- **Every other planned photo** became an illustrated plate: a night skyline, or a backlit crowd. Each plate is captioned "… · ILLUSTRATION", so no drawing passes for a photograph.
+
+`photos/CREDITS.json` lists exactly what appears on screen.
