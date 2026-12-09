@@ -5,6 +5,16 @@ Narrator: deep, calm American male voice. `[ ]` = visual / sound cues, not spoke
 
 ---
 
+## COLD OPEN (0:00–0:04)
+
+[Frame one: a desk lamp and a paper-cutout silhouette. On screen: WARREN E. BUFFETT · 1930 – 2026. "TAKE AWAY THE MONEY" — the word MONEY is struck through as it is spoken.]
+
+Take away the money, and what's left?
+
+[Hold on the question. Riser, hard cut to black. The film answers it in Chapter 7.]
+
+---
+
 ## CHAPTER 1 — THE END OF AN ERA
 
 [Black. A single desk lamp clicks on. Soft piano.]
@@ -222,3 +232,24 @@ WARREN E. BUFFETT
 - Goal for children to dispose of his Berkshire shares via four family foundations by Dec 31, 2034: WealthManagement.com, CNBC (Dec 3, 2026).
 - Historical material (childhood, Cities Service trade, Graham, Columbia, partnership capital, Berkshire purchase, See's, Munger, Salomon testimony, Giving Pledge, 1988/1986 letter lines, 2008 NYT op-ed, 2024 letter performance figures, Munger death and Buffett's statement): Berkshire Hathaway shareholder letters, Berkshire press releases, and widely reported biographical record (e.g. *The Snowball*, Alice Schroeder, 2008).
 - Interpretation, not documented fact: the opening framing, the question of whether the culture survives, and the closing reflections are the narrator's view and are presented as such.
+
+
+---
+
+## On-screen text added for retention (not spoken)
+
+Chapter cards each carry one curiosity line, a question the chapter answers:
+
+- II — The Boy from Omaha: *Where does a lifetime of patience begin?*
+- III — The Principles That Built an Empire: *The rules were simple. Why did so few follow them?*
+- IV — Charlie Munger and the Power of Good Thinking: *Who tells you when you're wrong?*
+- V — The Man Behind the Billions: *Who was he, away from the money?*
+- VI — What His Death Means: *Can a culture outlive the man who built it?*
+- VII — What He Leaves Behind: *Take away the money. What's left?* (closes the cold-open loop)
+
+Quiet questions to the viewer, held for a few seconds after a chapter's last line:
+
+- After the compounding chart (end of Chapter III): *What in your life is quietly compounding?*
+- After "the architect… and himself the general contractor" (end of Chapter IV): *Who is your Charlie?*
+- After the Thanksgiving letter (end of Chapter V): *Would you have kept it?*
+- End card, under the name and dates: *What will you leave behind?*

@@ -243,12 +243,22 @@ secs = sections()
 # group consecutive items by chapter
 groups = []
 for ch, a, b, it in secs:
-    if groups and groups[-1][0] == ch and it["kind"] != "chapter" and groups[-1][3] != "chapter":
+    if groups and groups[-1][0] == ch and it["kind"] not in ("chapter", "cold") and groups[-1][3] not in ("chapter", "cold"):
         groups[-1][2] = b
     else:
         groups.append([ch, a, b, it["kind"]])
 
 for ch, a, b, kind in groups:
+    if kind == "cold":
+        # cold open: hit on frame one, a dark held chord, a riser into the hard cut
+        add("sfx", a + 0.0, boom(0.55), 1.0)
+        add("strings", a + 0.0, strings([47, 54, 59, 62], b - a + 0.4, 0.55, 1100, 0.15, 0.5), 1.0)
+        add("strings", a + 0.0, cello(35, b - a + 0.4, 0.5), 1.0)
+        add("piano", a + 1.15, piano(71, 3.0, 0.45), 1.0, 0.2)
+        add("sfx", a + 1.05, page(0.35, 0.3), 1.0, -0.3)
+        add("sfx", b - 2.1, swell(2.0, 0.45, 200, 3200), 1.0)
+        add("sfx", b - 0.08, boom(0.5), 1.0)
+        continue
     if kind == "chapter":
         add("sfx", a + 0.2, swell(2.6, 0.5, 300, 3000), 1.0)
         add("piano", a + 0.6, piano(CH[ch][0][-1] + 12, 4.5, 0.5), 0.9, 0.2)
@@ -341,8 +351,8 @@ for ch, a, b, it in secs:
 
 # ------------------------------------------------------------------ narration
 for ch, a, b, it in secs:
-    if it["kind"] == "seg" and it.get("real"):
-        p = os.path.join(R.VO, "s%02d.wav" % it["idx"])
+    if it["kind"] == "cold" or (it["kind"] == "seg" and it.get("real")):
+        p = os.path.join(R.VO, "cold.wav" if it["kind"] == "cold" else "s%02d.wav" % it["idx"])
         with wave.open(p) as w:
             x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
             assert w.getframerate() == SR

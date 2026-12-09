@@ -70,7 +70,7 @@ class Lamp(Base):
     def frame(s, t):
         img = dark_plate(0.3).copy()
         d = ImageDraw.Draw(img)
-        noise_a = sm(seg(t, 0.8, 2.5)) * (1 - sm(seg(t, s.P("they waited") - 1.0, s.P("they waited") + 1.5)))
+        noise_a = sm(seg(t, 0.15, 1.1)) * (1 - sm(seg(t, s.P("they waited") - 1.0, s.P("they waited") + 1.5)))
         if noise_a > 0:
             for y, sp_, j in s.lines:
                 off = int(t * 40 * sp_) % 60
@@ -141,17 +141,19 @@ ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII"]
 
 
 class Chapter(Base):
-    def __init__(s, n, title, dur=4.6):
+    def __init__(s, n, title, dur=4.6, hook=None):
         super().__init__(dur, 0, dur, "")
-        s.n, s.title = n, title
+        s.n, s.title, s.hook = n, title, hook
         s.dust = Dust(40, 20 + n)
 
     def frame(s, t):
         img = dark_plate(0.4).copy()
         s.dust.draw(img, t, 0.5)
-        rise(img, "CHAPTER " + ROMAN[s.n], "sans_m", 26, W / 2, 440, t, 0.3, GOLD, track=400)
-        rule(img, W / 2 - 220, 495, W / 2 + 220, seg(t, 0.6, 1.8), GOLD_D)
-        rise(img, s.title, "corm", 96, W / 2, 575, t, 0.7, CREAM, 1.2, 20)
+        rise(img, "CHAPTER " + ROMAN[s.n], "sans_m", 26, W / 2, 420, t, 0.3, GOLD, track=400)
+        rule(img, W / 2 - 220, 475, W / 2 + 220, seg(t, 0.6, 1.8), GOLD_D)
+        rise(img, s.title, "corm", 96, W / 2, 555, t, 0.7, CREAM, 1.2, 20)
+        if s.hook:  # one curiosity line per chapter: a question the chapter answers
+            rise(img, s.hook, "corm_i", 44, W / 2, 680, t, 1.7, GOLD_L, 1.0, 10)
         return img, dict(fade=s.fades(t, 0.7, 0.9), grain=6)
 
 
@@ -1073,6 +1075,7 @@ class EndCard(Base):
         put(img, silhouette(300), W / 2, 400, 0.9 * sm(seg(t, 0.3, 2.0)), "mb")
         rise(img, "WARREN E. BUFFETT", "disp", 84, W / 2, 490, t, 0.8, CREAM, 1.6, 0, track=160)
         rise(img, "1930 – 2026", "corm", 56, W / 2, 590, t, 1.8, GOLD, 1.6, 0, track=100)
+        rise(img, "What will you leave behind?", "corm_i", 44, W / 2, 760, t, 3.4, MUTE, 1.4, 8)
         return img, dict(fade=s.fades(t, 0.6, 1.6), grain=5)
 
 
@@ -1080,7 +1083,7 @@ class Credits(Base):
     LINES = ["SOURCES", "Berkshire Hathaway shareholder letters and announcements (1965–2026)",
              "Associated Press · CNBC · CNN · NPR · CBS News · PBS NewsHour · Fortune · Fox Business",
              "“The Snowball: Warren Buffett and the Business of Life,” Alice Schroeder (2008)", "",
-             "Narration: FreeTTS synthetic voice (Andrew) · Music and sound design: original, synthesized",
+             "Narration: synthetic voice (Andrew, via FreeTTS and TTSforfree) · Music and sound design: original, synthesized",
              "Photographs supplied by the producer. Silhouettes are illustrations, not likenesses.",
              "Interpretive passages reflect the filmmaker’s view, not Berkshire Hathaway or the Buffett family."]
 
@@ -1094,3 +1097,52 @@ class Credits(Base):
             else:
                 rise(img, ln, "serif" if i < 5 else "serif_i", 34, W / 2, 300 + i * 66, t, 0.4 + i * 0.12, CREAM if i < 5 else MUTE)
         return img, dict(fade=s.fades(t, 0.6, 1.2), grain=4)
+
+
+# ====================================================================== cold open (first seconds)
+class ColdOpen(Base):
+    """Hook: lit paper silhouette from frame one, the question that the film answers at the end.
+    VO clip (cut from ch.7) starts at s.lead: 'Take away the money,' ~0.04-0.82, 'and what's left?' ~1.16-1.79 (clip time)."""
+
+    def __init__(s, *a, **k):
+        super().__init__(*a, **k)
+        s.dust = Dust(60, 91, (900, 150, 1800, 950))
+        r = np.random.default_rng(9)
+        s.coins = [(r.uniform(-300, 300), r.uniform(-20, 20), r.uniform(0.0, 0.5), r.uniform(3, 7)) for _ in range(70)]
+
+    def frame(s, t):
+        L = s.lead
+        img = dark_plate(0.35).copy()
+        push = 1.0 + 0.05 * sm(seg(t, 0, s.dur))
+        flick = 0.92 + 0.08 * math.sin(t * 11.0) * math.sin(t * 3.7)
+        add_glow(img, 1040, 470, 560 * push, (120, 82, 40), 0.95 * flick, 1.7)
+        add_glow(img, 1040, 430, 170, (255, 210, 150), 0.75 * flick, 2.2)
+        put(img, silhouette(int(660 * push), fill=(16, 15, 13), flip=True), 1390, 1010, 1.0, "mb")
+        s.dust.draw(img, t, 0.8)
+        cx = 540
+        stamp(img, "WARREN E. BUFFETT  ·  1930 – 2026", cx, 300, t, -1.0, GOLD, 24, "mm")
+        rise(img, "TAKE AWAY", "sans_b", 44, cx, 420, t, L + 0.0, CREAM, 0.35, 10, track=320)
+        ms = 1.0 - 0.6 * sm(seg(t, L + 1.0, L + 1.6))
+        rise(img, "THE MONEY", "disp", 120, cx, 535, t, L + 0.38, mix(CHAR, GOLD, ms), 0.35, 12, track=40)
+        # strike-through wipes across as the word lands
+        u = eo(seg(t, L + 0.85, L + 1.15))
+        if u > 0:
+            hw = text_w("THE MONEY", "disp", 120, 40) / 2 + 20
+            d = ImageDraw.Draw(img)
+            d.line([(cx - hw, 548), (cx - hw + 2 * hw * u, 530)], fill=RED, width=7)
+        # a few gold flecks fall away from the word
+        tc = t - (L + 0.95)
+        if tc > 0:
+            d = ImageDraw.Draw(img)
+            for x0, y0, dl, r_ in s.coins:
+                tt = tc - dl
+                if tt <= 0:
+                    continue
+                y = 560 + y0 + 260 * tt * tt
+                a = max(0.0, 1 - tt / 1.6)
+                if a <= 0 or y > H:
+                    continue
+                c = mix(CHAR, GOLD_L, a)
+                d.ellipse([cx + x0 - r_ / 2, y - r_ / 2, cx + x0 + r_ / 2, y + r_ / 2], fill=c)
+        rise(img, "and what\u2019s left?", "corm_i", 84, cx, 690, t, L + 1.12, CREAM, 0.5, 14)
+        return img, dict(fade=s.fades(t, 0, 0.45), grain=5)
