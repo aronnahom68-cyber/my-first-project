@@ -128,7 +128,7 @@ class Argentina(Base):
         stamp(img, "END OF 2001", 140, 190, t, s.P("At the end of 2001"), CREAM, 24, track=300)
         tc = s.P("The country had been")
         if has_photo("ar_city"):
-            img, a = photo_or_people(img, "ar_city", t, tc - 0.4, s.dur + 1, z0=1.05, z1=1.15, p0=(0.4, 0.5), p1=(0.6, 0.5), caption="BUENOS AIRES")
+            img, a = photo_or_people(img, "ar_city", t, tc - 0.4, s.dur + 1, z0=1.05, z1=1.15, p0=(0.4, 0.5), p1=(0.6, 0.5), caption="BUENOS AIRES  ·  2009")
         if t > tc:
             for k, (lab, ph) in enumerate((("RECESSION", "recession"), ("DEBT PROBLEMS", "debt problems"))):
                 stamp(img, lab, 140 + k * 300, 250, t, s.P(ph) - 0.2, GOLD_L, 26, track=300)
@@ -960,8 +960,9 @@ class Credits(Base):
              ("A MoneyMind documentary", "corm_i", 40, CREAM),
              ("", "sans", 10, CREAM),
              ("NARRATION  ·  synthetic voice", "sans_m", 22, CREAM),
-             ("ARCHIVE PHOTOGRAPH  ·  “Saqueos 2001”, EquipoDiciembre2001, Wikimedia Commons, CC BY-SA 4.0", "sans_m", 22, CREAM),
-             ("Street, city and crowd scenes marked “Illustration” are drawn, not photographed", "sans", 20, MUTE),
+             ("ARCHIVE PHOTOGRAPHS  ·  via Wikimedia Commons", "sans_m", 22, CREAM),
+             ("EquipoDiciembre2001, AntanO, XKillSwitchXxx, DTRocks (CC BY-SA 4.0)  ·  Barcex, Ggia, Matthiasberlin (CC BY-SA 3.0)", "sans", 20, MUTE),
+             ("Luis Argerich (CC BY 2.0)  ·  International Monetary Fund (public domain)  ·  links in the description", "sans", 20, MUTE),
              ("MAPS  ·  Natural Earth (public domain)", "sans_m", 22, CREAM),
              ("SOURCES  ·  IMF, European Stability Mechanism, NPR, PBS, NBER — listed in the description", "sans_m", 22, CREAM),
              ("MUSIC AND SOUND  ·  original, made for this film", "sans_m", 22, CREAM),

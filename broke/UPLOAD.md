@@ -49,8 +49,18 @@ The scale and bond figures (for example 1 → 3, and "1,000 / 5% / 10 years") ar
 
 CREDITS
 - Narration: synthetic (AI) voice.
-- Archive photograph: "Saqueos 2001 en microcentro y Plaza de Mayo el 20 de diciembre de 2001" by EquipoDiciembre2001, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Saqueos_2001_en_microcentro_y_Plaza_de_Mayo_el_20_de_diciembre_de_2001.jpg
-- Scenes captioned "Illustration" are drawn, not photographed.
+- Archive photographs, via Wikimedia Commons:
+  - Buenos Aires skyline, 2009: Luis Argerich, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Buenos_Aires_at_night.jpg
+  - Buenos Aires, 20 Dec 2001: EquipoDiciembre2001, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Saqueos_2001_en_microcentro_y_Plaza_de_Mayo_el_20_de_diciembre_de_2001.jpg
+  - Protest against the corralito, Buenos Aires, Feb 2002: Barcex, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Manifestaci%C3%B3n_contra_el_Corralito_-_20020227-02.JPG
+  - Protest against the corralito, Buenos Aires, Feb 2002: Barcex, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Manifestaci%C3%B3n_contra_el_Corralito_-_20020206-01.JPG
+  - Protest against the corralito, Buenos Aires, Feb 2002: Barcex, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Manifestaci%C3%B3n_contra_el_Corralito_-_20020206-05.JPG
+  - Colombo skyline, Jan 2022: XKillSwitchXxx, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Colombo_Skyline_Jan_2022.jpg
+  - Anti-government protest, Colombo, Apr 2022: AntanO, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Anti-government_protest_in_Sri_Lanka_2022.jpg
+  - IMF headquarters, Washington, D.C.: International Monetary Fund, Public domain. https://commons.wikimedia.org/wiki/File:IMF_building_HR.jpg
+  - Police outside the Greek parliament, Athens, Jun 2011: Ggia, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:20110630_Riot_Police_guarding_Greek_parliament_during_demonstrations_Athens_Greece.jpg
+  - Demonstration, Athens, 12 Feb 2012: Matthiasberlin, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Demonstration_Athen_12._Februar_2012.jpg
+  - Anti-austerity protest, Athens, Jun 2015: DTRocks, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Anti-austerity_protest_%28Athens%29_June_2015.jpg
 - Maps: Natural Earth (public domain).
 - Music and sound: original, made for this film.
 
