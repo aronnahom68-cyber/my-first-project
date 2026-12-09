@@ -4,7 +4,7 @@ File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_FINAL_1080p.mp4` (192
 Captions: `buffett/Buffett_Ch1-5_captions.srt` (upload under Subtitles → English, so viewers watching muted can follow; it matches the narration word for word)
 
 ## Title (pick one)
-- Warren Buffett: The Man Behind the Billions (Part 1)
+- Warren Buffett: The Man Behind the Billions
 - Take Away the Money. What's Left? | Warren Buffett (1930–2026)
 - Warren Buffett Has Died. This Is the Man Behind the Billions
 
