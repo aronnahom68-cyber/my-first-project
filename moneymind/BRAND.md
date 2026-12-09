@@ -1,14 +1,20 @@
 # MoneyMind: brand system
 
-**Promise:** *How the world really works.* The people, systems and ideas behind money, power and progress.
-Same studio, same light as *Warren Buffett: The Man Behind the Billions*.
+**Promise:** *How the world really works.* The business, money and wealth behind everything: who builds it, how it moves, why it lasts.
+Same studio, same light as *Warren Buffett: The Man Behind the Billions* (video 1, posted).
+
+**Lane:** business, money and wealth, and nothing outside it. Every video answers a money question.
+- **Story:** the people who built fortunes and companies (Buffett, Munger, founders, dynasties).
+- **Explain:** how money and business actually work (compound interest, where money comes from, how a company makes a profit).
+- **Investigate:** wealth and companies behind the scenes (hidden giants, collapses, frauds, old-money families).
+- **Shorts:** one money idea in 60 seconds, clipped from long-form or standalone.
 
 ## 1. The mark: "The Aperture"
 A keyhole of warm light in a dark room, inside a thin gold ring with one point at the top.
 - **Keyhole:** looking past the surface, getting access to how things actually work. It isn't a lock icon; it's the *light coming through*.
 - **Light:** cream at the top fading to gold at the bottom. Understanding arrives as light, the same single-lamp lighting as the documentary.
 - **Ring and north point:** a lens, a dial, a compass. A whole system, and a direction to explore.
-- **No $, no coins, no charts, no letters:** the mark works for a video on Buffett, shipping containers, the Roman economy or a Short on diamonds.
+- **No $, no coins, no charts, no letters:** the mark works for a founder biography, a company collapse, how inflation works or a Short on compound interest.
 - **Readable small:** a solid, high-contrast shape that holds at 24 px. See `export/_avatar_size_test.png`.
 
 Variants: primary (light on charcoal), ink on paper, cream on black. Keep clear space of half the keyhole's height. Never add glow beyond the built-in halo, never outline the keyhole, never put text inside the ring.
