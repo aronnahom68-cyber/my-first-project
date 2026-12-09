@@ -74,8 +74,27 @@ def make(it):
     return CLS[it["idx"]](it["dur"], it["lead"], it["sp"], it["txt"])
 
 
-def render_frame(sc, t):
+PH = os.path.join(HERE, "photos")
+# seg index -> (file, phrase, hold seconds, caption, x)
+PHOTOS = {
+    1: [("portrait_bw.jpg", "He was ninety-six", 6.0, "WARREN E. BUFFETT \u00b7 1930 \u2013 2026", W / 2)],
+    5: [("young.jpg", "Harvard Business School", 6.0, "WARREN BUFFETT AS A YOUNG MAN", W / 2)],
+    8: [("office_bw.jpg", "Then he started buying", 5.5, None, W / 2)],
+    13: [("smiling_stage.jpg", "Buffett would give", 6.0, None, W / 2)],
+    14: [("portrait_hand.jpg", "So what was he actually like", 6.5, None, W / 2)],
+    16: [("collage_check.jpg", "And then there was the money", 4.5, None, W / 2)],
+}
+
+
+def render_frame(sc, t, it=None):
     img, kw = sc.frame(t)
+    if it is not None and it.get("kind") == "seg":
+        from doc_core import photo_moment
+        for fn, ph, hold, cap, x in PHOTOS.get(it["idx"], []):
+            t0 = sc.P(ph) - 0.3
+            img, a = photo_moment(img, os.path.join(PH, fn), t, t0, t0 + hold, x, H / 2 - 30, 640, cap, dim=0.78 if x == W / 2 else 0.35)
+            if a > 0:
+                kw = dict(kw, grain=kw.get("grain", 5) * (1 - 0.6 * a))
     return post(img, t, **kw)
 
 
@@ -96,7 +115,7 @@ if __name__ == "__main__":
             sc = make(items[k])
             for tt in ts.split(","):
                 tt = float(tt)
-                Image.fromarray(render_frame(sc, tt)).save(os.path.join(out, "p%02d_%05.1f.png" % (k, tt)))
+                Image.fromarray(render_frame(sc, tt, items[k])).save(os.path.join(out, "p%02d_%05.1f.png" % (k, tt)))
             print("preview", k)
     elif cmd == "item":
         k = int(sys.argv[2])
@@ -110,7 +129,7 @@ if __name__ == "__main__":
                               "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
         t0 = time.time()
         for f in range(it["nf"]):
-            p.stdin.write(render_frame(sc, f / FPS).tobytes())
+            p.stdin.write(render_frame(sc, f / FPS, it).tobytes())
             if f % 150 == 0:
                 print("item %d: %d/%d %.0fs" % (k, f, it["nf"], time.time() - t0), flush=True)
         p.stdin.close()

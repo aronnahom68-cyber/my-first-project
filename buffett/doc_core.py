@@ -347,7 +347,7 @@ def post(img, t, grain=5.0, vig=1.0, fade=1.0, warm=0.0, flicker=0.0, lift=0.0):
     if grain > 0:
         g = _post["grain"][int(t * FPS) % 6]
         g = np.repeat(np.repeat(g, 2, 0), 2, 1)
-        a = a + g[..., None] * grain
+        a = a + g[..., None] * (grain * 0.45)
     if fade < 1:
         a = a * max(0.0, fade)
     return np.clip(a, 0, 255).astype(np.uint8)
@@ -426,3 +426,45 @@ def silhouette(h, fill=(18, 17, 15), rim=GOLD_L, paper=True, flip=False, glasses
 
 def put_rgba(img, spr, x, y, alpha=1.0, anchor="mb"):
     put(img, spr, x, y, alpha, anchor)
+
+
+# ---------------------------------------------------------------- photographs (supplied by the producer)
+_ph = {}
+
+
+def _print_sprite(path, max_h, max_scale=2.0, border=14):
+    key = (path, max_h)
+    if key not in _ph:
+        im = Image.open(path).convert("RGB")
+        s = min(max_h / im.height, max_scale)
+        im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+        w, h = im.width + 2 * border, im.height + 2 * border
+        pad = 40
+        out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+        sh = Image.new("L", out.size, 0)
+        ImageDraw.Draw(sh).rectangle([pad + 10, pad + 16, pad + w + 10, pad + h + 16], fill=150)
+        sh = sh.filter(ImageFilter.GaussianBlur(16))
+        shadow = Image.new("RGBA", out.size, (0, 0, 0, 0))
+        shadow.putalpha(sh)
+        out.alpha_composite(shadow)
+        card = Image.new("RGBA", (w, h), (236, 228, 210, 255))
+        card.paste(im, (border, border))
+        out.alpha_composite(card, (pad, pad))
+        _ph[key] = out
+    return _ph[key]
+
+
+def photo_moment(img, path, t, t0, t1, cx=W / 2, cy=H / 2 - 30, max_h=640, caption=None, dim=0.62):
+    """Hold a framed print over the scene between t0 and t1 (with fades); returns visibility 0..1."""
+    if t < t0 - 0.01 or t > t1 + 0.01:
+        return img, 0.0
+    a = sm(seg(t, t0, t0 + 0.9)) * (1 - sm(seg(t, t1 - 0.8, t1)))
+    if a <= 0:
+        return img, 0.0
+    img = Image.blend(img, Image.new("RGB", (W, H), (8, 8, 7)), dim * a)
+    spr = _print_sprite(path, max_h)
+    sc = 1.0 + 0.035 * seg(t, t0, t1)
+    put(img, spr, cx, cy + 16 * (1 - eo(seg(t, t0, t0 + 1.2))), a, "mm", sc)
+    if caption:
+        text(img, caption, "sans_m", 22, cx, cy + spr.height * sc / 2 + 6, CREAM, a, track=260)
+    return img, a

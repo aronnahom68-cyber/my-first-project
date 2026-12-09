@@ -243,7 +243,7 @@ secs = sections()
 # group consecutive items by chapter
 groups = []
 for ch, a, b, it in secs:
-    if groups and groups[-1][0] == ch and it["kind"] != "chapter":
+    if groups and groups[-1][0] == ch and it["kind"] != "chapter" and groups[-1][3] != "chapter":
         groups[-1][2] = b
     else:
         groups.append([ch, a, b, it["kind"]])
@@ -370,19 +370,26 @@ vpk = np.abs(vo).max() + 1e-9
 vo = vo / vpk * 0.7
 
 # sidechain: duck music under narration (smooth envelope)
-env = np.abs(VOX)
-win = int(0.25 * SR)
-env = np.convolve(env, np.ones(win) / win, mode="same")
+def movavg(x, w):
+    c = np.cumsum(np.concatenate([[0.0], x.astype(np.float64)]))
+    y = (c[w:] - c[:-w]) / w
+    pad = len(x) - len(y)
+    return np.concatenate([np.full(pad // 2, y[0]), y, np.full(pad - pad // 2, y[-1])]).astype(np.float32)
+
+
+env = movavg(np.abs(VOX), int(0.25 * SR))
 env = np.clip(env / (env.max() * 0.15 + 1e-9), 0, 1)
-k = int(0.4 * SR)
-env = np.convolve(env, np.ones(k) / k, mode="same")
+env = movavg(env, int(0.4 * SR))
 duck = 1 - 0.55 * np.clip(env, 0, 1)
 music = music / (np.abs(music).max() + 1e-9) * 0.42
 fx = fx / (np.abs(fx).max() + 1e-9) * 0.35
 mix = music * duck[None] + fx + np.stack([vo, vo]) * 1.0
+_v = np.abs(vo) > 0.02
+_r = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
+print("voice %.1f dB | music under voice %.1f dB | music alone %.1f dB" % (_r(vo[_v]), _r((music * duck[None])[0][_v]), _r(music[0][~_v])))
 mix = Pedalboard([HighShelfFilter(10000, -1.0), Compressor(-14, 2.0, 15, 200), Limiter(-1.5)])(mix.astype(np.float32), SR)
 tg = np.arange(N) / SR
-mix *= np.minimum(1, tg / 0.4) * np.minimum(1, np.maximum(0, TOTAL - tg) / 2.0)
+mix *= 0.79 * np.minimum(1, tg / 0.4) * np.minimum(1, np.maximum(0, TOTAL - tg) / 2.0)
 pcm = (np.clip(mix, -1, 1).T * 32767).astype(np.int16)
 out = sys.argv[1]
 with wave.open(out, "wb") as w:

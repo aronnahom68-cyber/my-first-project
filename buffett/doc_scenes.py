@@ -104,7 +104,11 @@ class Announce(Base):
         a = sm(seg(t, t96, t96 + 1.2)) * (1 - sm(seg(t, s.P("His son") - 0.6, s.P("His son"))))
         text(img, "1930 — 2026", "disp", 64, W / 2, 760, GOLD, a, track=60)
         pa = sm(seg(t, 1.2, 2.6)) * (1 - sm(seg(t, s.P("His son") - 0.6, s.P("His son"))))
-        put(img, silhouette(300, fill=(28, 26, 23)), W / 2, 700 + 18 * (1 - pa), 0.0, "mb")
+        tk, ts = s.P("Think about"), s.P("That's the story")
+        ga = sm(seg(t, tk + 0.8, tk + 2.0)) * (1 - sm(seg(t, ts + 0.2, ts + 1.0)))
+        if ga > 0:
+            add_glow(img, W / 2 - 60, 640, 380, (70, 54, 30), 0.8 * ga)
+            put(img, silhouette(560), W / 2, H + 6 - 14 * ga, ga, "mb")
         th = s.P("His son")
         quote_card(img, "Today, our family lost a father, grandfather, and great-grandfather.", "HOWARD BUFFETT, FAMILY STATEMENT", t, th + 0.5,
                    W / 2, 640, 50, CREAM, 1300, out=(s.P("Think about") + 0.5, s.P("Think about") + 1.4))
@@ -1077,7 +1081,7 @@ class Credits(Base):
              "Associated Press · CNBC · CNN · NPR · CBS News · PBS NewsHour · Fortune · Fox Business",
              "“The Snowball: Warren Buffett and the Business of Life,” Alice Schroeder (2008)", "",
              "Narration: FreeTTS synthetic voice (Andrew) · Music and sound design: original, synthesized",
-             "No archival footage or photographs are used; silhouettes are illustrations, not likenesses.",
+             "Photographs supplied by the producer. Silhouettes are illustrations, not likenesses.",
              "Interpretive passages reflect the filmmaker’s view, not Berkshire Hathaway or the Buffett family."]
 
     def frame(s, t):
