@@ -1,6 +1,6 @@
 # Upload notes: Warren Buffett, The Man Behind the Billions (Chapters 1–5)
 
-File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_Ch1-5_1080p_v2.mp4` (1920×1080, 30 fps, about 9:32)
+File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_Ch1-5_1080p_v3.mp4` (1920×1080, 30 fps, about 9:35)
 Captions: `buffett/Buffett_Ch1-5_captions.srt` (upload under Subtitles → English, so viewers watching muted can follow; it matches the narration word for word)
 
 ## Title (pick one)
@@ -15,10 +15,10 @@ Warren Buffett died on December 1, 2026, at ninety-six. This documentary follows
 
 Chapters
 0:00 The End of an Era
-1:16 The Boy from Omaha
-3:03 The Principles That Built an Empire
-5:40 Charlie Munger and the Power of Good Thinking
-7:23 The Man Behind the Billions
+1:15 The Boy from Omaha
+3:02 The Principles That Built an Empire
+5:39 Charlie Munger and the Power of Good Thinking
+7:22 The Man Behind the Billions
 
 Part 2 (What His Death Means, and What He Leaves Behind) is coming.
 

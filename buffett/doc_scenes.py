@@ -240,6 +240,10 @@ class BoyMap(Base):
                 u = eo(seg(t, t0, t0 + 0.8))
                 if u <= 0:
                     continue
+                act = u * (1 - sm(seg(t, nxt, nxt + 0.6))) if i < 4 else 0.0
+                if act > 0:
+                    add_glow(img, x - 20, y + 30, 520, (255, 236, 200), 0.16 * act, 1.4)
+                u = u * spot
                 d = ImageDraw.Draw(img)
                 yy = 540 + 30 * (1 - u)
                 col = mix(PAPER, INK, u * ia)
@@ -879,7 +883,11 @@ class Complex(Base):
                      ("CLAYTON HOMES", "2015 investigation into its lending practices", s.P("Some of Berkshire's")),
                      ("A BILLIONAIRE FOR HIGHER TAXES", "on people like himself", s.P("He was a capitalist")),
                      ("“THE OVARIAN LOTTERY”", "born in America, 1930, a white male — luck he named", s.P("He called his own luck"))]
+            t_end = s.P("He never pretended")
+            cards[4] = cards[4][:2] + (t_end - 0.35,)
             for i, (h, sub, t0) in enumerate(cards):
+                nxt = cards[i + 1][2] if i + 1 < len(cards) else 1e9
+                spot = 1 - 0.6 * sm(seg(t, nxt, nxt + 0.6)) * (1 - sm(seg(t, t_end, t_end + 0.8)))
                 col, row = i % 2, i // 2
                 if i == 4:
                     x, y = W / 2, 820
@@ -888,6 +896,10 @@ class Complex(Base):
                 u = eo(seg(t, t0, t0 + 0.8))
                 if u <= 0:
                     continue
+                act = u * (1 - sm(seg(t, nxt, nxt + 0.6))) if i < 4 else 0.0
+                if act > 0:
+                    add_glow(img, x - 20, y + 30, 520, (255, 236, 200), 0.16 * act, 1.4)
+                u = u * spot
                 d = ImageDraw.Draw(img)
                 d.line([(x - 300, y - 60 + 12 * (1 - u)), (x - 300 + 600 * u, y - 60 + 12 * (1 - u))], fill=mix(PAPER, RED if i in (2,) else GOLD_D, u), width=2)
                 text(img, h, "sans_b", 30, x - 300, y - 15 + 12 * (1 - u), INK, u, "lm", track=160)
@@ -1156,21 +1168,33 @@ class ColdOpen(Base):
                 c = mix(CHAR, GOLD_L, a)
                 d.ellipse([cx + x0 - r_ / 2, y - r_ / 2, cx + x0 + r_ / 2, y + r_ / 2], fill=c)
         rise(img, "and what\u2019s left?", "corm_i", 84, cx, 690, t, L + 1.12, CREAM, 0.5, 14)
+        rise(img, "He pledged more than 99% of his fortune to philanthropy.", "corm", 36, cx, 800, t, L + 2.2, GOLD_L, 0.6, 8)
         return img, dict(fade=s.fades(t, 0, 0.45), grain=5)
 
 
 class Teaser(Base):
-    """Part-1 ending: points to Part II and repeats the cold-open question."""
+    """Part-1 ending: back to the opening image and its question, pointing to Part II."""
 
-    def __init__(s, dur=5.4):
+    def __init__(s, dur=6.0):
         super().__init__(dur, 0, dur, "")
-        s.dust = Dust(40, 77)
+        s.dust = Dust(60, 91, (900, 150, 1800, 950))
 
     def frame(s, t):
-        img = dark_plate(0.4).copy()
-        s.dust.draw(img, t, 0.5)
-        rise(img, "COMING IN PART II", "sans_m", 26, W / 2, 400, t, 0.3, GOLD, track=400)
-        rule(img, W / 2 - 220, 450, W / 2 + 220, seg(t, 0.6, 1.8), GOLD_D)
-        rise(img, "What His Death Means  \u00b7  What He Leaves Behind", "corm", 66, W / 2, 530, t, 0.7, CREAM, 1.2, 16)
-        rise(img, "Take away the money. What\u2019s left?", "corm_i", 50, W / 2, 660, t, 1.8, GOLD_L, 1.0, 10)
-        return img, dict(fade=s.fades(t, 0.6, 0.9), grain=6)
+        img = dark_plate(0.35).copy()
+        pu = sm(seg(t, 0, 1.2))
+        flick = 0.92 + 0.08 * math.sin(t * 11.0) * math.sin(t * 3.7)
+        add_glow(img, 1040, 470, 560, (120, 82, 40), 0.95 * flick * pu, 1.7)
+        add_glow(img, 1040, 430, 170, (255, 210, 150), 0.75 * flick * pu, 2.2)
+        put(img, silhouette(660, fill=(16, 15, 13), flip=True), 1390, 1010, pu, "mb")
+        s.dust.draw(img, t, 0.8 * pu)
+        cx = 540
+        stamp(img, "COMING IN PART II", cx, 300, t, 0.4, GOLD, 24, "mm")
+        rise(img, "TAKE AWAY", "sans_b", 44, cx, 420, t, 0.7, CREAM, 0.5, 10, track=320)
+        rise(img, "THE MONEY", "disp", 120, cx, 535, t, 0.9, mix(CHAR, GOLD, 0.4), 0.5, 12, track=40)
+        u = eo(seg(t, 1.3, 1.6))
+        if u > 0:
+            hw = text_w("THE MONEY", "disp", 120, 40) / 2 + 20
+            ImageDraw.Draw(img).line([(cx - hw, 548), (cx - hw + 2 * hw * u, 530)], fill=RED, width=7)
+        rise(img, "What\u2019s left?", "corm_i", 84, cx, 690, t, 1.8, CREAM, 0.6, 14)
+        rise(img, "What His Death Means  \u00b7  What He Leaves Behind", "corm", 36, cx, 800, t, 2.6, GOLD_L, 0.8, 8)
+        return img, dict(fade=s.fades(t, 0.5, 0.8), grain=5)

@@ -18,15 +18,17 @@ CLS = {0: S.Lamp, 1: S.Announce, 3: S.BoyMap, 4: S.FirstStock, 5: S.Graham, 6: S
        10: S.Compound, 11: S.Munger, 12: S.Sees, 13: S.Stage, 14: S.House, 15: S.Complex, 16: S.Giving, 17: S.Calendar,
        18: S.Future, 19: S.Principles, 20: S.Final}
 LEAD = {0: 1.5, 19: 1.6, 20: 1.4}
-TAIL = {1: 1.6, 10: 3.6, 13: 3.8, 16: 3.6, 17: 1.4, 18: 1.2, 19: 1.6, 20: 3.4}
+TAIL = {1: 1.6, 10: 3.6, 13: 3.8, 15: 4.0, 16: 3.6, 17: 1.4, 18: 1.2, 19: 1.6, 20: 3.4}
 FIRST_CH = {1: "The End of an Era"}
 # one curiosity line per chapter card: a question that chapter answers (ch.7 closes the cold-open loop)
 HOOKS = {2: "Where does a lifetime of patience begin?", 3: "The rules were simple. Why did so few follow them?",
          4: "Who tells you when you\u2019re wrong?", 5: "Who was he, away from the money?",
          6: "Can a culture outlive the man who built it?", 7: "Take away the money. What\u2019s left?"}
 # quiet questions to the viewer, held in the tail after the narration of these segments
-QUESTIONS = {10: "What in your life is quietly compounding?", 13: "Who is your Charlie?", 16: "Would you have kept it?"}
-COLD = dict(dur=4.4, lead=0.25)
+QUESTIONS = {10: "What in your life is quietly compounding?", 13: "Who is your Charlie?", 15: "Can someone be admirable and still get things wrong?",
+             16: "Would you have kept it?"}
+COLD = dict(dur=5.2, lead=0.25)
+TITLE_DUR = 4.8
 
 
 def vo_len(i):
@@ -41,14 +43,14 @@ def timeline():
     items = []  # dict(kind, idx, dur, lead, sp, txt, vo)
     items.append(dict(kind="cold", dur=COLD["dur"], lead=COLD["lead"], start=0.0))
     t = COLD["dur"]
+    items.append(dict(kind="title", idx=2, dur=TITLE_DUR, start=t))  # title straight after the hook
+    t += TITLE_DUR
     for i, sgm in enumerate(SEGS):
         if i in CHAPTERS:
             n, title = CHAPTERS[i]
             items.append(dict(kind="chapter", n=n, title=title, dur=5.4, start=t))
             t += 5.4
         if i == 2:
-            items.append(dict(kind="title", idx=2, dur=6.5, start=t))
-            t += 6.5
             continue
         if i == 21:
             items.append(dict(kind="end", idx=21, dur=7.0, start=t))
@@ -61,6 +63,9 @@ def timeline():
         t += dur
     items.append(dict(kind="credits", dur=9.0, start=t))
     t += 9.0
+    for k, it in enumerate(items):
+        it["prev"] = items[k - 1]["kind"] if k else None
+        it["next"] = items[k + 1]["kind"] if k + 1 < len(items) else None
     # snap all starts/durations to frames
     acc = 0
     for it in items:
@@ -92,6 +97,7 @@ PHOTOS = {
     8: [("office_bw.jpg", "Then he started buying", 5.5, None, W / 2)],
     13: [("smiling_stage.jpg", "answering questions", "Munger would lean", None, W / 2)],
     14: [("portrait_hand.jpg", "He wrote his shareholder", "Dexter Shoe", None, W / 2, 0.55)],
+    15: [("young.jpg", "He called his own luck", "He never pretended", None, W / 2)],
     16: [("collage_check.jpg", "And then there was the money", 4.5, None, W / 2)],
 }
 
@@ -120,11 +126,40 @@ def render_frame(sc, t, it=None):
 
 def _snappy(kw, t, sc, it):
     """Shorter dips between scenes for momentum (the cold open and the first scene keep their own timing)."""
-    if it is None or it.get("kind") != "seg" or it.get("idx") == 0:
+    if it is None:
+        return kw
+    if it.get("kind") == "chapter":
+        return dict(kw, fade=1.0)
+    if it.get("kind") != "seg" or it.get("idx") == 0:
         return kw
     from doc_core import seg
-    f = min(seg(t, 0, 0.35), 1 - seg(t, sc.dur - 0.35, sc.dur))
-    return dict(kw, fade=max(kw.get("fade", 1.0), f))
+    fi = 1.0 if it.get("prev") == "chapter" else seg(t, 0, 0.35)
+    fo = 1.0 if it.get("next") == "chapter" else 1 - seg(t, sc.dur - 0.35, sc.dur)
+    return dict(kw, fade=max(kw.get("fade", 1.0), min(fi, fo)))
+
+
+_NB = {}
+
+
+def frame_for(items, k, sc, t):
+    """Frame k at time t; chapter cards dissolve from the outgoing scene and into the incoming one."""
+    it = items[k]
+    out = render_frame(sc, t, it)
+    if it["kind"] != "chapter":
+        return out
+    import numpy as np
+    from doc_core import sm, seg
+    if k not in _NB:
+        pv, nx = items[k - 1], items[k + 1]
+        _NB[k] = (render_frame(make(pv), pv["nf"] / FPS - 1.0 / FPS, pv).astype(np.float32),
+                  render_frame(make(nx), 0.0, nx).astype(np.float32))
+    a_prev, a_next = _NB[k]
+    o = out.astype(np.float32)
+    ai = sm(seg(t, 0.0, 0.9))
+    ao = sm(seg(t, sc.dur - 0.9, sc.dur))
+    o = a_prev * (1 - ai) + o * ai
+    o = o * (1 - ao) + a_next * ao
+    return np.clip(o, 0, 255).astype(np.uint8)
 
 
 def camera(img, t, sc, it):
@@ -160,15 +195,15 @@ if __name__ == "__main__":
             sc = make(items[k])
             for tt in ts.split(","):
                 tt = float(tt)
-                Image.fromarray(render_frame(sc, tt, items[k])).save(os.path.join(out, "p%02d_%05.1f.png" % (k, tt)))
+                Image.fromarray(frame_for(items, k, sc, tt)).save(os.path.join(out, "p%02d_%05.1f.png" % (k, tt)))
             print("preview", k)
     elif cmd == "item":
         out = sys.argv[3]
         os.makedirs(out, exist_ok=True)
         if sys.argv[2] == "teaser":  # Part-1 ending card (not in the full timeline)
             k = "teaser"
-            it = dict(kind="teaser", dur=5.4, nf=int(5.4 * FPS), f0=7)
-            sc = S.Teaser(5.4)
+            it = dict(kind="teaser", dur=6.0, nf=int(6.0 * FPS), f0=7)
+            sc = S.Teaser(6.0)
             fn = os.path.join(out, "teaser.mp4")
         else:
             k = int(sys.argv[2])
@@ -180,7 +215,7 @@ if __name__ == "__main__":
                               "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
         t0 = time.time()
         for f in range(it["nf"]):
-            p.stdin.write(render_frame(sc, f / FPS, it).tobytes())
+            p.stdin.write((render_frame(sc, f / FPS, it) if k == "teaser" else frame_for(items, k, sc, f / FPS)).tobytes())
             if f % 150 == 0:
                 print("item %s: %d/%d %.0fs" % (k, f, it["nf"], time.time() - t0), flush=True)
         p.stdin.close()

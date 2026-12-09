@@ -257,7 +257,6 @@ for ch, a, b, kind in groups:
         add("piano", a + 1.15, piano(71, 3.0, 0.45), 1.0, 0.2)
         add("sfx", a + 1.05, page(0.35, 0.3), 1.0, -0.3)
         add("sfx", b - 2.1, swell(2.0, 0.45, 200, 3200), 1.0)
-        add("sfx", b - 0.08, boom(0.5), 1.0)
         continue
     if kind == "chapter":
         add("sfx", a + 0.2, swell(2.6, 0.5, 300, 3000), 1.0)
