@@ -1,0 +1,119 @@
+"""Timeline + renderer for the Buffett documentary.
+python3 doc_render.py timeline
+python3 doc_render.py preview OUTDIR k:t,t,...   (k = timeline item index)
+python3 doc_render.py item k OUTDIR             (renders item k to OUTDIR/item_kk.mp4)"""
+import json
+import os
+import subprocess
+import sys
+import time
+from doc_core import W, H, FPS, post, HERE
+import doc_scenes as S
+
+SEGS = json.load(open(os.path.join(HERE, "segments.json")))
+VO = os.path.join(HERE, "vo")
+CHAPTERS = {3: (2, "The Boy from Omaha"), 6: (3, "The Principles That Built an Empire"), 11: (4, "Charlie Munger and the Power of Good Thinking"),
+            14: (5, "The Man Behind the Billions"), 17: (6, "What His Death Means"), 19: (7, "What He Leaves Behind")}
+CLS = {0: S.Lamp, 1: S.Announce, 3: S.BoyMap, 4: S.FirstStock, 5: S.Graham, 6: S.Ledger, 7: S.Mill, 8: S.Hub, 9: S.FearGreed,
+       10: S.Compound, 11: S.Munger, 12: S.Sees, 13: S.Stage, 14: S.House, 15: S.Complex, 16: S.Giving, 17: S.Calendar,
+       18: S.Future, 19: S.Principles, 20: S.Final}
+LEAD = {0: 3.2, 19: 1.6, 20: 1.4}
+TAIL = {1: 1.6, 13: 1.4, 16: 1.2, 17: 1.4, 18: 1.2, 19: 1.6, 20: 3.4}
+FIRST_CH = {1: "The End of an Era"}
+
+
+def vo_len(i):
+    p = os.path.join(VO, "s%02d.wav" % i)
+    if os.path.exists(p):
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout
+        return float(out), True
+    return len(SEGS[i]["text"]) * 0.0625, False
+
+
+def timeline():
+    items = []  # dict(kind, idx, dur, lead, sp, txt, vo)
+    t = 0.0
+    for i, sgm in enumerate(SEGS):
+        if i in CHAPTERS:
+            n, title = CHAPTERS[i]
+            items.append(dict(kind="chapter", n=n, title=title, dur=4.6, start=t))
+            t += 4.6
+        if i == 2:
+            items.append(dict(kind="title", idx=2, dur=6.5, start=t))
+            t += 6.5
+            continue
+        if i == 21:
+            items.append(dict(kind="end", idx=21, dur=7.0, start=t))
+            t += 7.0
+            continue
+        sp, real = vo_len(i)
+        lead = LEAD.get(i, 0.8)
+        dur = lead + sp + TAIL.get(i, 0.9)
+        items.append(dict(kind="seg", idx=i, dur=round(dur, 3), lead=lead, sp=sp, real=real, txt=sgm["text"], start=t))
+        t += dur
+    items.append(dict(kind="credits", dur=9.0, start=t))
+    t += 9.0
+    # snap all starts/durations to frames
+    acc = 0
+    for it in items:
+        nf = int(round(it["dur"] * FPS))
+        it["f0"], it["nf"] = acc, nf
+        acc += nf
+    return items, acc / FPS
+
+
+def make(it):
+    if it["kind"] == "chapter":
+        return S.Chapter(it["n"], it["title"], it["dur"])
+    if it["kind"] == "title":
+        return S.Title(it["dur"], 0, it["dur"], "")
+    if it["kind"] == "end":
+        return S.EndCard(it["dur"], 0, it["dur"], "")
+    if it["kind"] == "credits":
+        return S.Credits(it["dur"], 0, it["dur"], "")
+    return CLS[it["idx"]](it["dur"], it["lead"], it["sp"], it["txt"])
+
+
+def render_frame(sc, t):
+    img, kw = sc.frame(t)
+    return post(img, t, **kw)
+
+
+if __name__ == "__main__":
+    items, total = timeline()
+    cmd = sys.argv[1]
+    if cmd == "timeline":
+        for k, it in enumerate(items):
+            print(k, it["kind"], it.get("idx", ""), "%.1f" % (it["f0"] / FPS), "%.1f" % it["dur"], "" if it["kind"] != "seg" else ("VO" if it["real"] else "est"))
+        print("TOTAL %.1f s = %.2f min" % (total, total / 60))
+    elif cmd == "preview":
+        from PIL import Image
+        out = sys.argv[2]
+        os.makedirs(out, exist_ok=True)
+        for spec in sys.argv[3:]:
+            k, ts = spec.split(":")
+            k = int(k)
+            sc = make(items[k])
+            for tt in ts.split(","):
+                tt = float(tt)
+                Image.fromarray(render_frame(sc, tt)).save(os.path.join(out, "p%02d_%05.1f.png" % (k, tt)))
+            print("preview", k)
+    elif cmd == "item":
+        k = int(sys.argv[2])
+        out = sys.argv[3]
+        os.makedirs(out, exist_ok=True)
+        it = items[k]
+        sc = make(it)
+        fn = os.path.join(out, "item_%02d.mp4" % k)
+        tmp = fn + ".tmp.mp4"
+        p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
+                              "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+        t0 = time.time()
+        for f in range(it["nf"]):
+            p.stdin.write(render_frame(sc, f / FPS).tobytes())
+            if f % 150 == 0:
+                print("item %d: %d/%d %.0fs" % (k, f, it["nf"], time.time() - t0), flush=True)
+        p.stdin.close()
+        p.wait()
+        os.replace(tmp, fn)
+        print("done", fn)
