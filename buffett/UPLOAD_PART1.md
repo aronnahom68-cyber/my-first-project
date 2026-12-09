@@ -1,6 +1,6 @@
 # Upload notes: Warren Buffett, The Man Behind the Billions (Chapters 1–5)
 
-File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_Ch1-5_1080p.mp4` (1920×1080, 30 fps, about 9:32)
+File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_Ch1-5_1080p_v2.mp4` (1920×1080, 30 fps, about 9:32)
 Captions: `buffett/Buffett_Ch1-5_captions.srt` (upload under Subtitles → English, so viewers watching muted can follow; it matches the narration word for word)
 
 ## Title (pick one)
