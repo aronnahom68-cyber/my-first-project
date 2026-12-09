@@ -78,6 +78,16 @@ class Lamp(Base):
                 c = mix(CHAR, (170, 70, 55) if j % 2 else (80, 150, 100), 0.8 * noise_a)
                 d.line(pts, fill=c, width=2)
             img = img.filter(ImageFilter.GaussianBlur(2.2))
+            # concrete moments behind "markets panicked / banks failed / everyone certain"
+            crises = [("When markets panicked", "OCTOBER 19, 1987", "BLACK MONDAY"),
+                      ("when banks failed", "SEPTEMBER 15, 2008", "LEHMAN BROTHERS FAILS"),
+                      ("when everyone on television", "1999 \u2013 2000", "DOT-COM MANIA")]
+            for k, (ph, date, head) in enumerate(crises):
+                c0 = s.P(ph) - 0.15
+                c1 = s.P(crises[k + 1][0]) - 0.3 if k + 1 < len(crises) else s.P("they waited") - 0.6
+                if c0 - 0.1 <= t <= c1 + 0.4:
+                    stamp(img, date, W / 2, 470, t, c0, GOLD_L, 26, "mm", out=(c1, c1 + 0.3))
+                    rise(img, head, "sans_b", 58, W / 2, 545, t, c0 + 0.08, CREAM, 0.3, 10, track=120, out=(c1, c1 + 0.3))
         lamp_t = s.P("They waited", 0.4) if "They waited" in s.txt else s.P("they waited")
         la = sm(seg(t, lamp_t + 0.6, lamp_t + 2.0))
         if la > 0:
@@ -98,8 +108,9 @@ class Announce(Base):
         stamp(img, "DECEMBER 1, 2026", W / 2, cy - 140, t, 0.3, GOLD, 26, "mm")
         rule(img, W / 2 - 160, cy - 100, W / 2 + 160, seg(t, 0.6, 1.6), GOLD_D)
         hl = "Berkshire Hathaway announces the passing of Warren E. Buffett"
-        para(img, hl, "corm_b", 76, W / 2, cy, t, 0.8, CREAM, 1400, 1.15, 0.35, out=(s.P("The company's") + 3.0, s.P("The company's") + 3.8))
-        stamp(img, "— BERKSHIRE HATHAWAY INC.", W / 2, cy + 150, t, 1.8, MUTE, 22, "mm", out=(s.P("The company's") + 3.0, s.P("The company's") + 3.8))
+        para(img, hl, "corm_b", 76, W / 2, cy, t, 0.8, CREAM, 1400, 1.15, 0.35, out=(s.P("His son") - 0.6, s.P("His son")))
+        stamp(img, "— BERKSHIRE HATHAWAY INC.", W / 2, cy + 150, t, 1.8, MUTE, 22, "mm", out=(s.P("His son") - 0.6, s.P("His son")))
+        stamp(img, "CHAIRMAN EMERITUS", W / 2, 840, t, s.P("chairman emeritus") - 0.2, GOLD_L, 26, "mm", out=(s.P("His son") - 0.6, s.P("His son")))
         t96 = s.P("He was ninety-six")
         a = sm(seg(t, t96, t96 + 1.2)) * (1 - sm(seg(t, s.P("His son") - 0.6, s.P("His son"))))
         text(img, "1930 — 2026", "disp", 64, W / 2, 760, GOLD, a, track=60)
@@ -1146,3 +1157,20 @@ class ColdOpen(Base):
                 d.ellipse([cx + x0 - r_ / 2, y - r_ / 2, cx + x0 + r_ / 2, y + r_ / 2], fill=c)
         rise(img, "and what\u2019s left?", "corm_i", 84, cx, 690, t, L + 1.12, CREAM, 0.5, 14)
         return img, dict(fade=s.fades(t, 0, 0.45), grain=5)
+
+
+class Teaser(Base):
+    """Part-1 ending: points to Part II and repeats the cold-open question."""
+
+    def __init__(s, dur=5.4):
+        super().__init__(dur, 0, dur, "")
+        s.dust = Dust(40, 77)
+
+    def frame(s, t):
+        img = dark_plate(0.4).copy()
+        s.dust.draw(img, t, 0.5)
+        rise(img, "COMING IN PART II", "sans_m", 26, W / 2, 400, t, 0.3, GOLD, track=400)
+        rule(img, W / 2 - 220, 450, W / 2 + 220, seg(t, 0.6, 1.8), GOLD_D)
+        rise(img, "What His Death Means  \u00b7  What He Leaves Behind", "corm", 66, W / 2, 530, t, 0.7, CREAM, 1.2, 16)
+        rise(img, "Take away the money. What\u2019s left?", "corm_i", 50, W / 2, 660, t, 1.8, GOLD_L, 1.0, 10)
+        return img, dict(fade=s.fades(t, 0.6, 0.9), grain=6)

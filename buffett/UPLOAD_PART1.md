@@ -1,6 +1,7 @@
 # Upload notes: Warren Buffett, The Man Behind the Billions (Chapters 1–5)
 
-File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_Ch1-5_1080p.mp4` (1920×1080, 30 fps, about 9:26)
+File: `buffett/preview/Buffett_The_Man_Behind_the_Billions_Ch1-5_1080p.mp4` (1920×1080, 30 fps, about 9:32)
+Captions: `buffett/Buffett_Ch1-5_captions.srt` (upload under Subtitles → English, so viewers watching muted can follow; it matches the narration word for word)
 
 ## Title (pick one)
 - Warren Buffett: The Man Behind the Billions (Part 1)
@@ -34,3 +35,4 @@ Who is your Charlie: the person who tells you when you're wrong?
 - Mark the synthetic narration in YouTube's "altered or synthetic content" setting if it applies to your channel.
 - Confirm that you have the rights to the six photographs you supplied (credits say "Photographs supplied by the producer").
 - Music and sound design are original, synthesized for this film.
+- Upload the SRT captions file; YouTube's auto-captions mishear names such as Munger and Berkshire.

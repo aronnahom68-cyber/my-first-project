@@ -87,7 +87,7 @@ def make(it):
 PH = os.path.join(HERE, "photos")
 # seg index -> (file, phrase, hold seconds, caption, x)
 PHOTOS = {
-    1: [("portrait_bw.jpg", "He was ninety-six", 6.0, "WARREN E. BUFFETT \u00b7 1930 \u2013 2026", W / 2)],
+    0: [("portrait_bw.jpg", "He didn't run", "and lived in the same", "WARREN E. BUFFETT \u00b7 1930 \u2013 2026", W / 2)],
     5: [("young.jpg", "Harvard Business School", 6.0, "WARREN BUFFETT AS A YOUNG MAN", W / 2)],
     8: [("office_bw.jpg", "Then he started buying", 5.5, None, W / 2)],
     13: [("smiling_stage.jpg", "answering questions", "Munger would lean", None, W / 2)],
@@ -115,7 +115,32 @@ def render_frame(sc, t, it=None):
             if a > 0:
                 img = _I.blend(img, _I.new("RGB", img.size, (6, 6, 5)), 0.9 * a)
                 rise(img, q, "corm_i", 64, W / 2, H / 2, t, tq + 0.2, GOLD_L, 1.0, 12)
-    return post(img, t, **kw)
+    return post(camera(img, t, sc, it), t, **_snappy(kw, t, sc, it))
+
+
+def _snappy(kw, t, sc, it):
+    """Shorter dips between scenes for momentum (the cold open and the first scene keep their own timing)."""
+    if it is None or it.get("kind") != "seg" or it.get("idx") == 0:
+        return kw
+    from doc_core import seg
+    f = min(seg(t, 0, 0.35), 1 - seg(t, sc.dur - 0.35, sc.dur))
+    return dict(kw, fade=max(kw.get("fade", 1.0), f))
+
+
+def camera(img, t, sc, it):
+    """A slow push with a gentle sideways drift on every scene, so no shot sits still."""
+    if it is None or it.get("kind") in ("cold", "credits"):
+        return img
+    from doc_core import eio
+    u = eio(min(1.0, max(0.0, t / max(sc.dur, 0.1))))
+    z = 1.0 + 0.035 * u
+    side = 1 if (it.get("f0", 0) // 7) % 2 else -1
+    dx = side * 16 * (u - 0.5)
+    w, h = W / z, H / z
+    x0 = min(max((W - w) / 2 + dx, 0.0), W - w)
+    y0 = (H - h) / 2
+    from PIL import Image as _I
+    return img.resize((W, H), _I.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
 
 
 if __name__ == "__main__":
@@ -138,12 +163,18 @@ if __name__ == "__main__":
                 Image.fromarray(render_frame(sc, tt, items[k])).save(os.path.join(out, "p%02d_%05.1f.png" % (k, tt)))
             print("preview", k)
     elif cmd == "item":
-        k = int(sys.argv[2])
         out = sys.argv[3]
         os.makedirs(out, exist_ok=True)
-        it = items[k]
-        sc = make(it)
-        fn = os.path.join(out, "item_%02d.mp4" % k)
+        if sys.argv[2] == "teaser":  # Part-1 ending card (not in the full timeline)
+            k = "teaser"
+            it = dict(kind="teaser", dur=5.4, nf=int(5.4 * FPS), f0=7)
+            sc = S.Teaser(5.4)
+            fn = os.path.join(out, "teaser.mp4")
+        else:
+            k = int(sys.argv[2])
+            it = items[k]
+            sc = make(it)
+            fn = os.path.join(out, "item_%02d.mp4" % k)
         tmp = fn + ".tmp.mp4"
         p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS), "-i", "-",
                               "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
@@ -151,7 +182,7 @@ if __name__ == "__main__":
         for f in range(it["nf"]):
             p.stdin.write(render_frame(sc, f / FPS, it).tobytes())
             if f % 150 == 0:
-                print("item %d: %d/%d %.0fs" % (k, f, it["nf"], time.time() - t0), flush=True)
+                print("item %s: %d/%d %.0fs" % (k, f, it["nf"], time.time() - t0), flush=True)
         p.stdin.close()
         p.wait()
         os.replace(tmp, fn)
