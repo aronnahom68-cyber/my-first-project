@@ -748,11 +748,11 @@ class Stage(Base):
             d.rectangle([300, 700, 1620, 712], fill=mix(CHAR, (70, 60, 48), sa))
             for x, y, r, ph in s.crowd:
                 add_glow(img, x, y, r * 2, (120, 100, 70), 0.25 * sa * (0.6 + 0.4 * math.sin(t * 0.7 + ph)))
-            stamp(img, "BERKSHIRE ANNUAL MEETING · OMAHA", W / 2, 200, t, 0.4, GOLD, 24, "mm", out=(t_died - 0.6, t_died))
+            stamp(img, "BERKSHIRE ANNUAL MEETING · OMAHA", W / 2, 130, t, 0.4, GOLD, 24, "mm", out=(t_died - 0.6, t_died))
             ta = s.P("I have nothing")
-            rise(img, "“I have nothing to add.”", "corm_i", 70, W / 2, 330, t, ta - 0.1, CREAM, out=(s.P("They disagreed") - 0.2, s.P("They disagreed") + 0.3))
-            rise(img, "— CHARLIE MUNGER, OFTEN", "sans_m", 22, W / 2, 400, t, ta + 0.4, GOLD, track=200, out=(s.P("They disagreed") - 0.2, s.P("They disagreed") + 0.3))
-            rise(img, "They disagreed. They argued.", "corm_i", 60, W / 2, 330, t, s.P("They disagreed") + 0.3, CREAM, out=(t_died - 0.6, t_died))
+            rise(img, "“I have nothing to add.”", "corm_i", 70, W / 2, 210, t, ta - 0.1, CREAM, out=(s.P("They disagreed") - 0.2, s.P("They disagreed") + 0.3))
+            rise(img, "— CHARLIE MUNGER, OFTEN", "sans_m", 22, W / 2, 272, t, ta + 0.4, GOLD, track=200, out=(s.P("They disagreed") - 0.2, s.P("They disagreed") + 0.3))
+            rise(img, "They disagreed. They argued.", "corm_i", 60, W / 2, 215, t, s.P("They disagreed") + 0.3, CREAM, out=(t_died - 0.6, t_died))
         if t > t_died - 0.5:
             rise(img, "CHARLES T. MUNGER", "sans_b", 40, W / 2, 300, t, t_died, CREAM, track=300, out=(t_q - 0.4, t_q))
             rise(img, "1924 — 2023", "disp", 70, W / 2, 400, t, t_died + 0.4, GOLD, out=(t_q - 0.4, t_q))

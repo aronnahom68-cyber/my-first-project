@@ -80,8 +80,8 @@ PHOTOS = {
     1: [("portrait_bw.jpg", "He was ninety-six", 6.0, "WARREN E. BUFFETT \u00b7 1930 \u2013 2026", W / 2)],
     5: [("young.jpg", "Harvard Business School", 6.0, "WARREN BUFFETT AS A YOUNG MAN", W / 2)],
     8: [("office_bw.jpg", "Then he started buying", 5.5, None, W / 2)],
-    13: [("smiling_stage.jpg", "Buffett would give", 6.0, None, W / 2)],
-    14: [("portrait_hand.jpg", "So what was he actually like", 6.5, None, W / 2)],
+    13: [("smiling_stage.jpg", "answering questions", "Munger would lean", None, W / 2)],
+    14: [("portrait_hand.jpg", "He wrote his shareholder", "Dexter Shoe", None, W / 2, 0.55)],
     16: [("collage_check.jpg", "And then there was the money", 4.5, None, W / 2)],
 }
 
@@ -90,9 +90,10 @@ def render_frame(sc, t, it=None):
     img, kw = sc.frame(t)
     if it is not None and it.get("kind") == "seg":
         from doc_core import photo_moment
-        for fn, ph, hold, cap, x in PHOTOS.get(it["idx"], []):
+        for fn, ph, hold, cap, x, *dm in PHOTOS.get(it["idx"], []):
             t0 = sc.P(ph) - 0.3
-            img, a = photo_moment(img, os.path.join(PH, fn), t, t0, t0 + hold, x, H / 2 - 30, 640, cap, dim=0.78 if x == W / 2 else 0.35)
+            t1 = t0 + hold if not isinstance(hold, str) else sc.P(hold) - 0.1
+            img, a = photo_moment(img, os.path.join(PH, fn), t, t0, t1, x, H / 2 - 30, 640, cap, dim=dm[0] if dm else 0.78)
             if a > 0:
                 kw = dict(kw, grain=kw.get("grain", 5) * (1 - 0.6 * a))
     return post(img, t, **kw)
