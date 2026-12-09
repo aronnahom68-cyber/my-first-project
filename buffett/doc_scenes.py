@@ -670,7 +670,7 @@ class Munger(Base):
             text(img, "CHARLIE MUNGER", "sans_b", 36, lerp(1620, 1320, u), 470, CREAM, a * sm(seg(t, s.P("Charlie Munger") - 0.4, s.P("Charlie Munger") + 0.5)), track=240)
             rise(img, "OMAHA · 1959", "sans_m", 26, W / 2, 360, t, t_met + 0.3, GOLD, track=360, out=(t_cig - 0.5, t_cig))
             rise(img, "Lawyer · Omaha-born · moved to Los Angeles", "corm_i", 40, 1320, 540, t, s.P("a lawyer"), MUTE, out=(t_cig - 0.5, t_cig))
-            rise(img, "Both worked at the Buffett family grocery — years apart", "corm_i", 46, W / 2, 760, t, s.P("As boys"), CREAM, out=(t_cig - 0.5, t_cig))
+            rise(img, "Both worked at the Buffett family grocery — years apart", "corm_i", 46, W / 2, 250, t, s.P("As boys"), CREAM, out=(t_cig - 0.5, t_cig))
         if t > t_cig - 0.3:
             ca = sm(seg(t, t_cig - 0.3, t_cig + 0.6))
             d = ImageDraw.Draw(img)
